@@ -1,17 +1,20 @@
 import readlinesync = require("readline-sync");
 import { LivroController } from "./src/controller/LivroController";
 import { LivroFisico } from "./src/model/LivroFisico";
+import { Ebook } from "./src/model/Ebook";
+import { colors } from "./src/util/Colors";
+
 
 export function main(){
 
     let livros: LivroController = new LivroController();
 
     let opcao, id, preco, tipo, frete, paginas: number;
-    let titulo, autor: string;
+    let titulo, autor, arquivo: string;
     const tipoLivro = ["Fisico", "Ebook"];
     
     while (true){
-        console.log("                                                     ");
+        console.log(colors.fg.magenta,"                                                     ");
         console.log("                ETOMO - Ecommerce de Livros          ");
         console.log("                                                     ");
         console.log("*****************************************************");
@@ -25,15 +28,16 @@ export function main(){
         console.log("                                                     ");
         console.log("*****************************************************");
         console.log(
-        "                                                     ");
+        "                                                     ", colors.reset,);
 
         console.log("Entre com a opção desejada: ");
         opcao = readlinesync.questionInt("");
 
         if (opcao == 6) {
-        console.log(
+        console.log( colors.fg.greenstrong,
         "\nEncerrando o programa...",
       );
+      console.log(colors.reset, "");
       process.exit(0);
     }
 
@@ -71,7 +75,21 @@ export function main(){
               );
               break;
             case 2:
-              console.log("A venda de ebooks ainda nao e possivel, essa funcionalidade sera implementada em breve");
+              console.log("Digite a extensao do arquivo ");
+              arquivo = readlinesync.question("");
+              console.log("Digite a quantidade de paginas: ");
+              paginas = readlinesync.questionFloat("");
+              livros.cadastrarLivro(
+                new Ebook(
+                  livros.gerarId(),
+                  titulo,
+                  preco,
+                  autor,
+                  arquivo,
+                  paginas,
+                  tipo,
+                ),
+              );
           }
 
 
@@ -111,18 +129,29 @@ export function main(){
 
              console.log("Digite o preco: ")
              preco = readlinesync.questionFloat("");
-
-             console.log("Digite o valor do frete (R$): ");
-             frete = readlinesync.questionFloat("");
              
              console.log("Digite a quantidade de paginas: ");
              paginas = readlinesync.questionFloat("");
 
              tipo = livro.tipo;
 
-             livros.atualizarLivro(new LivroFisico(id,titulo, preco, autor, frete, paginas,tipo))
+             switch(tipo){
+              case 1:
+                console.log("Digite o valor do frete (R$): ");
+                frete = readlinesync.questionFloat("");
+                livros.atualizarLivro(new LivroFisico(id,titulo, preco, autor, frete, paginas,tipo));
+                break;
+
+              case 2:
+                console.log("Digite a extensao do arquivo: ");
+                arquivo = readlinesync.question("");
+                livros.atualizarLivro(new Ebook(id, titulo, preco, autor, arquivo, paginas, tipo));
+                break;
+             }
+
+             
             }else
-              console.log(`O livro de id ${id} nao foi encontrado`);
+              console.log(colors.fg.red,`O livro de id ${id} nao foi encontrado`, colors.reset);
             keyPress();
             break;
 

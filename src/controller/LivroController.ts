@@ -1,5 +1,6 @@
 import { Livro } from "../model/Livro";
 import { LivroRepository } from "../repository/LivroRepository";
+import { colors } from "../util/Colors";
 
 export class LivroController implements LivroRepository{
     
@@ -9,7 +10,7 @@ export class LivroController implements LivroRepository{
 
     cadastrarLivro(livro: Livro): void {
         this.listaLivros.push(livro);
-        console.log(`O livro ${livro.titulo} foi cadastrado com sucesso`);
+        console.log(colors.fg.green,`O livro ${livro.titulo} foi cadastrado com sucesso`, colors.reset);
     }
     listarLivros(): void {
         for(let livro of this.listaLivros){
@@ -23,7 +24,7 @@ export class LivroController implements LivroRepository{
         if(buscaLivro != null){
             buscaLivro.visualizar();
         }else
-            console.log(`O livro de id ${id} nao foi encontrado`);
+            console.log(colors.fg.red,`O livro de id ${id} nao foi encontrado`, colors.reset);
     }
 
     atualizarLivro(livro: Livro): void {
@@ -31,9 +32,9 @@ export class LivroController implements LivroRepository{
 
         if(buscaLivro != null){
             this.listaLivros[this.listaLivros.indexOf(buscaLivro)] = livro;
-            console.log(`O livro ${livro.titulo} foi atualizado com sucesso`);
+            console.log(colors.fg.green,`O livro ${livro.titulo} foi atualizado com sucesso`, colors.reset);
         }else
-            console.log(`O livro de id ${livro.id} nao foi encontrado`);
+            console.log(colors.fg.red,`O livro de id ${livro.id} nao foi encontrado`, colors.reset);
     }
     deletarLivro(id: number): void {
         try{
@@ -41,7 +42,7 @@ export class LivroController implements LivroRepository{
 
         if(buscaLivro != null){
             this.listaLivros.splice(this.listaLivros.indexOf(buscaLivro),1);
-            console.log(`O livro de id ${id} foi deletado com sucesso`)
+            console.log(colors.fg.green,`O livro de id ${id} foi deletado com sucesso`, colors.reset);
         }else
             throw new Error("Livro não encontrado");
     }catch(error: any){
