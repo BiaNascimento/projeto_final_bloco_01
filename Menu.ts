@@ -1,10 +1,10 @@
-import { read } from "node:fs";
 import readlinesync = require("readline-sync");
+import { Livro } from "./src/model/Livro";
 
 export function main(){
 
-    let opcao, id, preco: number;
-    let titulo, autor, genero: string;
+    let opcao, id, preco, tipo: number;
+    let titulo, autor: string;
     const tipoLivro = ["Fisico", "Ebook"];
     
     while (true){
@@ -48,8 +48,6 @@ export function main(){
           console.log("Digite o preco: ")
           preco = readlinesync.questionFloat("");
 
-          console.log("Digite o genero do livro: ")
-          genero = readlinesync.question("");
 
           keyPress();
 
